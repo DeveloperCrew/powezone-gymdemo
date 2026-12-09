@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 3.5rem; }
+body { @apply bg-ink font-body text-white antialiased; }
+::selection { background: #ff5a0a; color: #fff; }
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-container px-5 md:px-8; }
+  .heading { @apply font-heading uppercase leading-[1.05] tracking-tight; }
+
+  /* ---------- Scroll reveal (driven by <Reveal />) ---------- */
+  .reveal { opacity: 0; }
+  .reveal.is-visible {
+    opacity: 1;
+    animation: reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+  }
+  .reveal[data-variant="down"].is-visible { animation-name: reveal-down; }
+  .reveal[data-variant="left"].is-visible { animation-name: reveal-left; }
+  .reveal[data-variant="right"].is-visible { animation-name: reveal-right; }
+  .reveal[data-variant="scale"].is-visible { animation-name: reveal-scale; }
+  .reveal[data-variant="fade"].is-visible { animation-name: reveal-fade; }
+  .reveal[data-variant="grow"] { transform-origin: left center; }
+  .reveal[data-variant="grow"].is-visible { animation-name: reveal-grow; }
+  .reveal[data-variant="clip-left"].is-visible {
+    animation-name: reveal-clip-left;
+    animation-duration: 1.2s;
+  }
+
+  /* Image that settles from a slight zoom inside a revealing frame */
+  .reveal .reveal-zoom { transform: scale(1.18); }
+  .reveal.is-visible .reveal-zoom {
+    transform: scale(1);
+    transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  }
+
+  /* ---------- Page-load entrance (no JS needed, used in the hero) ---------- */
+  .anim-in { animation: reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) backwards; }
+  .anim-in-down { animation: reveal-down 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) backwards; }
+  .anim-in-right { animation: reveal-right-lg 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) backwards; }
+  .anim-swap { animation: reveal-up-sm 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+  /* ---------- Ambient / looping ---------- */
+  .text-shimmer {
+    background-image: linear-gradient(90deg, #f59e0b, #ff5a0a, #f59e0b);
+    background-size: 200% 100%;
+    animation: shimmer 4s linear infinite;
+  }
+  .anim-glow { animation: glow 6s ease-in-out infinite; }
+  .anim-kenburns { animation: kenburns 24s ease-in-out infinite alternate; }
+  .anim-pulse-ring { animation: pulse-ring 2.2s ease-out infinite; }
+  .anim-border-glow { animation: border-glow 3s ease-in-out infinite; }
+  .anim-badge { animation: badge-pulse 2.4s ease-in-out infinite; }
+  .anim-bob { animation: bob 2.2s ease-in-out infinite; }
+
+  /* Stars pop in one by one when their parent .reveal becomes visible */
+  .star-pop { opacity: 0; }
+  .is-visible .star-pop {
+    opacity: 1;
+    animation: pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i, 0) * 90ms + 250ms) backwards;
+  }
+
+  /* Header mobile menu */
+  .menu-in { animation: menu-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .menu-item-in { animation: reveal-up-sm 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 60ms + 80ms) backwards; }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes reveal-up { from { opacity: 0; transform: translateY(32px); } }
+@keyframes reveal-up-sm { from { opacity: 0; transform: translateY(12px); } }
+@keyframes reveal-down { from { opacity: 0; transform: translateY(-24px); } }
+@keyframes reveal-left { from { opacity: 0; transform: translateX(-48px); } }
+@keyframes reveal-right { from { opacity: 0; transform: translateX(48px); } }
+@keyframes reveal-right-lg { from { opacity: 0; transform: translateX(80px) scale(0.96); } }
+@keyframes reveal-scale { from { opacity: 0; transform: scale(0.9); } }
+@keyframes reveal-fade { from { opacity: 0; } }
+@keyframes reveal-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes reveal-clip-left {
+  from { opacity: 1; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+@keyframes glow {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.12); }
+}
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 90, 10, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 16px rgba(255, 90, 10, 0); }
+}
+@keyframes border-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 90, 10, 0); }
+  50% { box-shadow: 0 0 28px -4px rgba(255, 90, 10, 0.45); }
+}
+@keyframes badge-pulse {
+  0%, 100% { background-color: #000; color: #ff5a0a; }
+  50% { background-color: #ff5a0a; color: #fff; }
+}
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@keyframes pop { from { opacity: 0; transform: scale(0) rotate(-40deg); } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-10px); } }
+
+/* ---------- Respect users who prefer less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; }
+  .reveal .reveal-zoom { transform: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
